@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoiceAccess – Digital Services in Your Language</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Noto+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --deep-blue: #0B1F4A;
+    --sky: #1A7FD4;
+    --mint: #00C48C;
+    --cream: #FFF8F0;
+    --warm-white: #FFFDF9;
+    --text-dark: #0F172A;
+    --text-mid: #3D4F6E;
+    --text-light: #7A8FAB;
+    --border: rgba(11,31,74,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(255,253,249,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.45rem;
+    color: var(--deep-blue);
+    letter-spacing: -0.03em;
+  }
+  .logo span { color: var(--saffron); }
+  nav ul { list-style: none; display: flex; gap: 32px; }
+  nav ul a {
+    text-decoration: none; color: var(--text-mid);
+    font-size: 0.9rem; font-weight: 600;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--saffron); }
+  .nav-cta {
+    background: var(--saffron);
+    color: #fff !important;
+    padding: 10px 22px;
+    border-radius: 100px;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: #e05c00 !important; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 5% 80px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--deep-blue) 0%, #163069 55%, #1A5CA8 100%);
+  }
+  .hero-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.08;
+  }
+  .hc1 { width: 600px; height: 600px; background: var(--saffron); top: -200px; right: -100px; }
+  .hc2 { width: 350px; height: 350px; background: var(--mint); bottom: -100px; left: 5%; }
+  .hc3 { width: 200px; height: 200px; background: #fff; top: 40%; right: 25%; }
+
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    position: relative; z-index: 1;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,107,0,0.2);
+    border: 1px solid rgba(255,107,0,0.4);
+    color: #FFB380;
+    font-size: 0.78rem; font-weight: 600;
+    padding: 6px 14px; border-radius: 100px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--saffron); }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+    font-weight: 800; line-height: 1.1;
+    color: #fff; letter-spacing: -0.03em;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--saffron); font-style: normal; }
+  .hero p {
+    margin-top: 20px; font-size: 1.1rem;
+    color: rgba(255,255,255,0.75); line-height: 1.7;
+    max-width: 480px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; margin-top: 36px; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--saffron); color: #fff;
+    padding: 14px 30px; border-radius: 100px;
+    font-weight: 700; font-size: 0.95rem; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(255,107,0,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,107,0,0.45); }
+  .btn-outline {
+    color: #fff; border: 1.5px solid rgba(255,255,255,0.4);
+    padding: 14px 28px; border-radius: 100px;
+    font-weight: 600; font-size: 0.95rem; text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.7); }
+
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 48px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 800;
+    color: #fff; line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.55); margin-top: 4px; }
+
+  /* Phone mockup */
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .phone-wrap {
+    position: relative;
+    width: 260px;
+  }
+  .phone {
+    width: 260px; height: 520px;
+    background: #0d1b3e;
+    border-radius: 40px;
+    border: 3px solid rgba(255,255,255,0.15);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05);
+    overflow: hidden;
+    position: relative;
+  }
+  .phone-notch {
+    width: 100px; height: 28px;
+    background: #0d1b3e;
+    border-radius: 0 0 18px 18px;
+    margin: 0 auto;
+    position: relative; z-index: 2;
+  }
+  .phone-screen {
+    padding: 8px 16px 20px;
+    height: calc(100% - 28px);
+    display: flex; flex-direction: column;
+    gap: 12px;
+  }
+  .ps-header {
+    background: linear-gradient(135deg, var(--saffron), #FF9040);
+    border-radius: 16px; padding: 14px;
+    text-align: center;
+  }
+  .ps-header .mic-icon {
+    width: 48px; height: 48px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 8px; font-size: 1.5rem;
+    animation: pulse 2s infinite;
+  }
+  .ps-header p { color: #fff; font-size: 0.72rem; font-weight: 600; }
+  .ps-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .ps-card-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .bg-blue { background: rgba(26,127,212,0.3); }
+  .bg-mint { background: rgba(0,196,140,0.25); }
+  .bg-orange { background: rgba(255,107,0,0.25); }
+  .ps-card-text p { color: rgba(255,255,255,0.9); font-size: 0.72rem; font-weight: 600; }
+  .ps-card-text span { color: rgba(255,255,255,0.45); font-size: 0.63rem; }
+  .lang-row {
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .lang-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+    font-size: 0.6rem; font-weight: 600;
+    padding: 4px 10px; border-radius: 100px;
+  }
+  .lang-pill.active { background: var(--saffron); border-color: var(--saffron); color: #fff; }
+
+  /* floating badges */
+  .badge {
+    position: absolute;
+    background: #fff;
+    border-radius: 14px;
+    padding: 10px 14px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.75rem; font-weight: 600;
+    color: var(--text-dark);
+    animation: float 3s ease-in-out infinite;
+  }
+  .badge-left { left: -70px; top: 30%; animation-delay: 0.5s; }
+  .badge-right { right: -65px; top: 60%; animation-delay: 1s; }
+  .badge-icon { font-size: 1.1rem; }
+
+  @keyframes pulse {
+    0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,107,0,0.4); }
+    50% { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(255,107,0,0); }
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 90px 5%; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--saffron);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 800; letter-spacing: -0.03em;
+    color: var(--deep-blue); line-height: 1.2;
+    max-width: 560px;
+  }
+  .section-title em { color: var(--saffron); font-style: normal; }
+  .section-sub {
+    margin-top: 14px; color: var(--text-mid);
+    font-size: 1rem; line-height: 1.7; max-width: 520px;
+  }
+
+  /* ── PROBLEM BANNER ── */
+  .problem-banner {
+    background: var(--cream);
+    border-top: 4px solid var(--saffron);
+    padding: 60px 5%;
+  }
+  .pb-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+  .pb-quote {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 700; color: var(--deep-blue); line-height: 1.3;
+  }
+  .pb-quote span { color: var(--saffron); }
+  .pb-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .pb-stat {
+    background: #fff; border-radius: 16px; padding: 22px 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  .pb-stat-num {
+    font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800;
+    color: var(--saffron);
+  }
+  .pb-stat-text { font-size: 0.82rem; color: var(--text-mid); margin-top: 4px; }
+
+  /* ── FEATURES ── */
+  .features { background: #fff; }
+  .feat-inner { max-width: 1150px; margin: 0 auto; }
+  .feat-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 52px;
+  }
+  .feat-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 32px 28px;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .feat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--saffron), var(--sky));
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .feat-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+  .feat-card:hover::before { opacity: 1; }
+  .feat-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin-bottom: 20px;
+  }
+  .fi-orange { background: rgba(255,107,0,0.12); }
+  .fi-blue { background: rgba(26,127,212,0.12); }
+  .fi-mint { background: rgba(0,196,140,0.12); }
+  .feat-card h3 {
+    font-family: 'Syne', sans-serif; font-size: 1.1rem;
+    font-weight: 700; color: var(--deep-blue); margin-bottom: 10px;
+  }
+  .feat-card p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.65; }
+
+  /* ── HOW IT WORKS ── */
+  .how-it-works { background: var(--deep-blue); }
+  .how-it-works .section-title,
+  .how-it-works .section-label { color: #fff; }
+  .how-it-works .section-title em { color: var(--saffron); }
+  .how-it-works .section-sub { color: rgba(255,255,255,0.6); }
+  .steps { display: flex; gap: 0; margin-top: 56px; max-width: 1000px; }
+  .step {
+    flex: 1; text-align: center; position: relative;
+    padding: 0 20px;
+  }
+  .step::after {
+    content: '';
+    position: absolute; top: 36px; right: 0;
+    width: 50%; height: 2px;
+    background: linear-gradient(90deg, rgba(255,107,0,0.6), transparent);
+  }
+  .step:last-child::after { display: none; }
+  .step-num {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--saffron), #ff9040);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800;
+    color: #fff; margin: 0 auto 20px;
+    box-shadow: 0 8px 24px rgba(255,107,0,0.35);
+  }
+  .step h4 {
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+    color: #fff; margin-bottom: 8px;
+  }
+  .step p { font-size: 0.83rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* ── BENEFITS ── */
+  .benefits { background: var(--cream); }
+  .ben-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+  .ben-list { display: flex; flex-direction: column; gap: 20px; margin-top: 36px; }
+  .ben-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: #fff; border-radius: 16px; padding: 20px 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .ben-dot {
+    width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+  .ben-item h4 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--deep-blue); }
+  .ben-item p { font-size: 0.83rem; color: var(--text-mid); margin-top: 3px; line-height: 1.55; }
+  .ben-visual {
+    background: linear-gradient(135deg, var(--deep-blue), #1A5CA8);
+    border-radius: 28px; padding: 40px 32px;
+    position: relative; overflow: hidden;
+  }
+  .ben-visual-overlay {
+    position: absolute; top: -60px; right: -60px;
+    width: 220px; height: 220px; border-radius: 50%;
+    background: rgba(255,107,0,0.15);
+  }
+  .ben-visual h3 {
+    font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800;
+    color: #fff; margin-bottom: 24px; position: relative;
+  }
+  .uvp-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 12px;
+    position: relative;
+  }
+  .uvp-icon { font-size: 1.4rem; }
+  .uvp-text { color: rgba(255,255,255,0.9); font-size: 0.85rem; font-weight: 600; }
+  .uvp-check {
+    margin-left: auto; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--mint); display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; color: #fff; font-weight: 700; flex-shrink: 0;
+  }
+
+  /* ── LANGUAGES ── */
+  .languages { background: #fff; }
+  .lang-inner { max-width: 1100px; margin: 0 auto; }
+  .lang-tiles { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  .lang-tile {
+    background: var(--cream); border: 1.5px solid var(--border);
+    border-radius: 50px; padding: 12px 22px;
+    font-size: 0.9rem; font-weight: 600; color: var(--text-dark);
+    transition: all 0.2s; cursor: default;
+  }
+  .lang-tile:hover { background: var(--saffron); color: #fff; border-color: var(--saffron); transform: scale(1.04); }
+  .lang-tile.featured { background: var(--deep-blue); color: #fff; border-color: var(--deep-blue); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--cream); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 52px; max-width: 1100px; }
+  .testi-card {
+    background: #fff; border-radius: 20px; padding: 28px 26px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 14px rgba(0,0,0,0.04);
+  }
+  .stars { color: var(--saffron); font-size: 1rem; margin-bottom: 14px; }
+  .testi-card blockquote { font-size: 0.88rem; color: var(--text-mid); line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .testi-info strong { font-size: 0.85rem; color: var(--text-dark); font-weight: 700; }
+  .testi-info span { display: block; font-size: 0.75rem; color: var(--text-light); }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--saffron) 0%, #FF9040 50%, #FFB860 100%);
+    padding: 90px 5%; text-align: center;
+  }
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800; color: #fff; letter-spacing: -0.03em;
+    max-width: 640px; margin: 0 auto 16px;
+    line-height: 1.15;
+  }
+  .cta-section p { color: rgba(255,255,255,0.8); font-size: 1rem; margin-bottom: 36px; }
+  .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-white {
+    background: #fff; color: var(--saffron);
+    padding: 15px 32px; border-radius: 100px;
+    font-weight: 800; font-size: 0.95rem; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+  .btn-dark {
+    background: rgba(0,0,0,0.25); color: #fff; border: 1.5px solid rgba(255,255,255,0.4);
+    padding: 15px 30px; border-radius: 100px;
+    font-weight: 700; font-size: 0.95rem; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-dark:hover { background: rgba(0,0,0,0.35); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep-blue); color: rgba(255,255,255,0.65);
+    padding: 56px 5% 36px;
+  }
+  .foot-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+  }
+  .foot-brand .logo { font-size: 1.3rem; color: #fff; }
+  .foot-brand p { margin-top: 12px; font-size: 0.82rem; line-height: 1.7; max-width: 260px; }
+  footer h5 {
+    font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700;
+    color: #fff; margin-bottom: 16px;
+  }
+  footer ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  footer ul a {
+    color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.82rem;
+    transition: color 0.2s;
+  }
+  footer ul a:hover { color: var(--saffron); }
+  .foot-bottom {
+    max-width: 1100px; margin: 40px auto 0;
+    padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem;
+  }
+  .contact-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,107,0,0.15); border: 1px solid rgba(255,107,0,0.3);
+    color: #FFB380; padding: 6px 14px; border-radius: 100px; font-size: 0.78rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .pb-inner { grid-template-columns: 1fr; }
+    .feat-grid { grid-template-columns: 1fr 1fr; }
+    .ben-inner { grid-template-columns: 1fr; }
+    .steps { flex-direction: column; align-items: center; }
+    .step::after { display: none; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .foot-inner { grid-template-columns: 1fr 1fr; }
+    nav ul { display: none; }
+    .badge { display: none; }
+  }
+  @media (max-width: 560px) {
+    .feat-grid { grid-template-columns: 1fr; }
+    .pb-stats { grid-template-columns: 1fr; }
+    .foot-inner { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Voice<span>Access</span></div>
+  <ul>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#languages">Languages</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hc1 hero-bg-circle"></div>
+  <div class="hc2 hero-bg-circle"></div>
+  <div class="hc3 hero-bg-circle"></div>
+
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-tag"><span class="dot"></span> Made for Bharat 🇮🇳</div>
+      <h1>Government Services<br>in <em>Your Language,</em><br>By Your Voice</h1>
+      <p>VoiceAccess empowers non-English-speaking and low-digital-literacy citizens to access essential government services—independently, confidently, and in their own language.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">▶ Try the App Free</a>
+        <a href="#how" class="btn-outline">See How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Regional Languages</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">50K+</div>
+          <div class="stat-label">Target Users, Year 1</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Voice-First Design</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="phone-wrap">
+        <!-- left badge -->
+        
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="ps-header">
+              <div class="mic-icon">🎙️</div>
+              <p>Listening in Telugu…</p>
+            </div>
+            <div class="lang-row">
+              <span class="lang-pill active">తెలుగు</span>
+              <span class="lang-pill">हिंदी</span>
+              <span class="lang-pill">தமிழ்</span>
+              <span class="lang-pill">ಕನ್ನಡ</span>
+            </div>
+            <div class="ps-card">
+              <div class="ps-card-icon bg-blue">🏛️</div>
+              <div class="ps-card-text">
+                <p>Ration Card Application</p>
+                <span>Step 2 of 4 · Audio Guide On</span>
+              </div>
+            </div>
+            <div class="ps-card">
+              <div class="ps-card-icon bg-mint">🏥</div>
+              <div class="ps-card-text">
+                <p>Ayushman Bharat Enroll</p>
+                <span>Quick Apply Available</span>
+              </div>
+            </div>
+            <div class="ps-card">
+              <div class="ps-card-icon bg-orange">🎓</div>
+              <div class="ps-card-text">
+                <p>Scholarship Portal</p>
+                <span>3 New Schemes Available</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM BANNER -->
+<div class="problem-banner">
+  <div class="pb-inner">
+    <div>
+      <div class="section-label">The Problem</div>
+      <div class="pb-quote">
+        Technology exists. But <span>most citizens can't use it</span>—because it's complex, English-only, and inaccessible.
+      </div>
+    </div>
+    <div class="pb-stats">
+      <div class="pb-stat">
+        <div class="pb-stat-num">600M+</div>
+        <div class="pb-stat-text">Indians excluded from digital services due to language & literacy barriers</div>
+      </div>
+      <div class="pb-stat">
+        <div class="pb-stat-num">65%</div>
+        <div class="pb-stat-text">Rural users rely on intermediaries to access government services</div>
+      </div>
+      <div class="pb-stat">
+        <div class="pb-stat-num">22+</div>
+        <div class="pb-stat-text">Official languages in India, yet most platforms serve only English speakers</div>
+      </div>
+      <div class="pb-stat">
+        <div class="pb-stat-num">₹12B</div>
+        <div class="pb-stat-text">Market opportunity in India's digital inclusion space (2025)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="feat-inner">
+    <div class="section-label">Core Features</div>
+    <h2 class="section-title">Everything Built for <em>Inclusive Access</em></h2>
+    <p class="section-sub">Designed from the ground up for citizens who need simplicity, local language, and trust in every interaction.</p>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon fi-orange">🎙️</div>
+        <h3>Voice-First Navigation</h3>
+        <p>No typing needed. Users speak naturally in their mother tongue and the app listens, understands, and guides them step by step through any service.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon fi-blue">🌐</div>
+        <h3>10+ Regional Languages</h3>
+        <p>Telugu, Hindi, Tamil, Kannada, Bengali, Marathi, Gujarati, Odia, Malayalam, Punjabi — with more added continuously based on demand.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon fi-mint">📶</div>
+        <h3>Offline Mode</h3>
+        <p>Core functions work without internet. Perfect for rural areas with patchy connectivity — data syncs automatically when connection is restored.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon fi-orange">📋</div>
+        <h3>Guided Form Filling</h3>
+        <p>Audio instructions walk users through every government form field-by-field. No confusion, no errors, no dependency on others to fill forms.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon fi-blue">🔒</div>
+        <h3>Secure & Trustworthy</h3>
+        <p>End-to-end data protection with simple, clear privacy explanations in local languages — so users know exactly how their information is used.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon fi-mint">📚</div>
+        <h3>Digital Literacy Support</h3>
+        <p>Built-in tutorials teach basic digital skills alongside service use — so users grow more confident and independent with every session.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Simple Process</div>
+    <h2 class="section-title" style="color:#fff;">4 Steps to <em>Any Service</em></h2>
+    <p class="section-sub">From download to done — in minutes, not hours.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Download & Set Language</h4>
+        <p>Install the app and choose your preferred regional language in one tap.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Create Simple Profile</h4>
+        <p>Register with basic details using voice prompts — no forms, no typing required.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Speak Your Need</h4>
+        <p>Say what service you need — ration card, pension, scholarship — and the app guides you.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Done Independently!</h4>
+        <p>Complete applications and access services without relying on intermediaries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="ben-inner">
+    <div>
+      <div class="section-label">Why VoiceAccess</div>
+      <h2 class="section-title">Benefits That <em>Change Lives</em></h2>
+      <p class="section-sub">From functional convenience to emotional empowerment — our app delivers on every level.</p>
+      <div class="ben-list">
+        <div class="ben-item">
+          <div class="ben-dot fi-orange">⏱️</div>
+          <div>
+            <h4>Save Time & Effort</h4>
+            <p>Complete government tasks that used to take days in under 15 minutes, independently.</p>
+          </div>
+        </div>
+        <div class="ben-item">
+          <div class="ben-dot fi-mint">💪</div>
+          <div>
+            <h4>Feel Confident & Empowered</h4>
+            <p>No more dependence on others. Users manage their own digital journey with pride.</p>
+          </div>
+        </div>
+        <div class="ben-item">
+          <div class="ben-dot fi-blue">🤝</div>
+          <div>
+            <h4>Earn Community Recognition</h4>
+            <p>Become the person who helps family and neighbors navigate digital services.</p>
+          </div>
+        </div>
+        <div class="ben-item">
+          <div class="ben-dot fi-orange">🌱</div>
+          <div>
+            <h4>Drive Digital Inclusion</h4>
+            <p>Every new user strengthens India's digital ecosystem and reduces the literacy gap.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ben-visual">
+      <div class="ben-visual-overlay"></div>
+      <h3>Our Unique Value Proposition</h3>
+      <div class="uvp-card">
+        <span class="uvp-icon">🎙️</span>
+        <span class="uvp-text">Voice-First Interface</span>
+        <div class="uvp-check">✓</div>
+      </div>
+      <div class="uvp-card">
+        <span class="uvp-icon">🌐</span>
+        <span class="uvp-text">Regional Language AI</span>
+        <div class="uvp-check">✓</div>
+      </div>
+      <div class="uvp-card">
+        <span class="uvp-icon">📶</span>
+        <span class="uvp-text">Offline Functionality</span>
+        <div class="uvp-check">✓</div>
+      </div>
+      <div class="uvp-card">
+        <span class="uvp-icon">🤝</span>
+        <span class="uvp-text">Community Partnerships</span>
+        <div class="uvp-check">✓</div>
+      </div>
+      <div class="uvp-card">
+        <span class="uvp-icon">🔒</span>
+        <span class="uvp-text">Secure & Trustworthy</span>
+        <div class="uvp-check">✓</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section class="languages" id="languages">
+  <div class="lang-inner">
+    <div class="section-label">Supported Languages</div>
+    <h2 class="section-title">Speak in the Language<br>of <em>Your Heart</em></h2>
+    <p class="section-sub">VoiceAccess currently supports 10+ Indian languages, with regular additions. If your language is not listed, request it — we build based on community need.</p>
+    <div class="lang-tiles">
+      <div class="lang-tile featured">తెలుగు Telugu</div>
+      <div class="lang-tile">हिंदी Hindi</div>
+      <div class="lang-tile">தமிழ் Tamil</div>
+      <div class="lang-tile">ಕನ್ನಡ Kannada</div>
+      <div class="lang-tile">मराठी Marathi</div>
+      <div class="lang-tile">বাংলা Bengali</div>
+      <div class="lang-tile">ગુજરાતી Gujarati</div>
+      <div class="lang-tile">ओडिया Odia</div>
+      <div class="lang-tile">മലയാളം Malayalam</div>
+      <div class="lang-tile">ਪੰਜਾਬੀ Punjabi</div>
+      <div class="lang-tile">+ Request Your Language</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Early Feedback</div>
+    <h2 class="section-title">What Our <em>Pilot Users</em> Say</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"For the first time, I applied for my daughter's scholarship completely by myself. No one helped me. I was so proud."</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#FFF0E5;">👩</div>
+          <div class="testi-info">
+            <strong>Lakshmi Devi</strong>
+            <span>Farmer, Andhra Pradesh</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The voice guide in Telugu made everything clear. I filled my ration card form in 10 minutes. Before this, I used to pay ₹200 to the agent."</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#E5F4FF;">👨</div>
+          <div class="testi-info">
+            <strong>Ramu Naidu</strong>
+            <span>Daily wage worker, Guntur</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★☆</div>
+        <blockquote>"My parents used to ask me for everything. Now they use VoiceAccess on their own. It has made them more independent and confident."</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#E5FFF6;">👦</div>
+          <div class="testi-info">
+            <strong>Arjun Reddy</strong>
+            <span>Student, Vijayawada</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO VIDEO SECTION -->
+<section class="demo-section" id="demo">
+  <div class="demo-inner">
+    <div class="section-label">Live Demo</div>
+    <h2 class="section-title">Watch <em>VoiceAccess</em> in Action</h2>
+    <p class="section-sub">See how a citizen fills a Ration Card application entirely through voice — in Telugu — in under 60 seconds.</p>
+
+    <div class="demo-container">
+      <!-- Video / Animation Panel -->
+      <div class="demo-video-panel">
+        <div class="dvp-top-bar">
+          <div class="dvp-dots"><span></span><span></span><span></span></div>
+          <div class="dvp-title">VoiceAccess App — Ration Card Demo</div>
+          <div class="dvp-rec" id="recIndicator"><span class="rec-dot"></span> LIVE</div>
+        </div>
+        <div class="demo-phone-frame" id="demoPhoneFrame">
+          <!-- Step 0: Start screen -->
+          <div class="dp-screen active" id="screen0">
+            <div class="dp-app-header">
+              <div class="dp-logo">Voice<span>Access</span></div>
+              <div class="dp-lang-badge">తెలుగు ▾</div>
+            </div>
+            <div class="dp-welcome">
+              <div class="dp-mic-big" id="mainMic">🎙️</div>
+              <h3>నమస్కారం! <br><small>Welcome to VoiceAccess</small></h3>
+              <p>మీకు ఏ సేవ కావాలో చెప్పండి<br><em>Tell us what service you need</em></p>
+              <div class="dp-service-grid">
+                <div class="dp-service-btn active-service">🪪 Ration Card</div>
+                <div class="dp-service-btn">🏥 Ayushman</div>
+                <div class="dp-service-btn">🎓 Scholarship</div>
+                <div class="dp-service-btn">👴 Pension</div>
+              </div>
+            </div>
+          </div>
+          <!-- Step 1: Voice detection -->
+          <div class="dp-screen" id="screen1">
+            <div class="dp-app-header">
+              <div class="dp-logo">Voice<span>Access</span></div>
+              <div class="dp-step-badge">Step 1 / 4</div>
+            </div>
+            <div class="dp-voice-detect">
+              <div class="voice-rings">
+                <div class="vr vr1"></div><div class="vr vr2"></div><div class="vr vr3"></div>
+                <div class="vr-core">🎙️</div>
+              </div>
+              <div class="dp-transcript-box">
+                <div class="dp-transcript-label">వింటున్నాం… / Listening…</div>
+                <div class="dp-transcript-text" id="transcript1"></div>
+              </div>
+              <div class="dp-audio-bar">
+                <div class="ab-bar" style="animation-delay:0s"></div>
+                <div class="ab-bar" style="animation-delay:0.1s"></div>
+                <div class="ab-bar" style="animation-delay:0.2s"></div>
+                <div class="ab-bar" style="animation-delay:0.3s"></div>
+                <div class="ab-bar" style="animation-delay:0.15s"></div>
+                <div class="ab-bar" style="animation-delay:0.25s"></div>
+                <div class="ab-bar" style="animation-delay:0.05s"></div>
+              </div>
+            </div>
+          </div>
+          <!-- Step 2: Form filling -->
+          <div class="dp-screen" id="screen2">
+            <div class="dp-app-header">
+              <div class="dp-logo">Voice<span>Access</span></div>
+              <div class="dp-step-badge">Step 2 / 4</div>
+            </div>
+            <div class="dp-form-area">
+              <div class="dp-form-title">🪪 Ration Card Application<br><small>రేషన్ కార్డ్ దరఖాస్తు</small></div>
+              <div class="dp-field" id="field1">
+                <label>Full Name / పూర్తి పేరు</label>
+                <div class="dp-input" id="inp1"><span class="cursor-blink">|</span></div>
+                <div class="dp-field-hint">🔊 "మీ పేరు చెప్పండి" (Say your name)</div>
+              </div>
+              <div class="dp-field" id="field2">
+                <label>Age / వయసు</label>
+                <div class="dp-input" id="inp2"><span class="cursor-blink">|</span></div>
+                <div class="dp-field-hint">🔊 "మీ వయసు చెప్పండి" (Say your age)</div>
+              </div>
+              <div class="dp-field" id="field3">
+                <label>Village / గ్రామం</label>
+                <div class="dp-input" id="inp3"><span class="cursor-blink">|</span></div>
+                <div class="dp-field-hint">🔊 "మీ గ్రామం పేరు చెప్పండి" (Say your village)</div>
+              </div>
+              <div class="dp-field" id="field4">
+                <label>Family Members / కుటుంబ సభ్యులు</label>
+                <div class="dp-input" id="inp4"><span class="cursor-blink">|</span></div>
+                <div class="dp-field-hint">🔊 "సభ్యుల సంఖ్య చెప్పండి" (Say number of members)</div>
+              </div>
+            </div>
+          </div>
+          <!-- Step 3: Review -->
+          <div class="dp-screen" id="screen3">
+            <div class="dp-app-header">
+              <div class="dp-logo">Voice<span>Access</span></div>
+              <div class="dp-step-badge">Step 3 / 4</div>
+            </div>
+            <div class="dp-review">
+              <div class="dp-review-title">✅ వివరాలు సరిచూడండి<br><small>Review Your Details</small></div>
+              <div class="dp-review-card">
+                <div class="dp-rv-row"><span>Name</span><strong>Lakshmi Devi</strong></div>
+                <div class="dp-rv-row"><span>Age</span><strong>38 Years</strong></div>
+                <div class="dp-rv-row"><span>Village</span><strong>Nandivada, AP</strong></div>
+                <div class="dp-rv-row"><span>Members</span><strong>4 Members</strong></div>
+              </div>
+              <div class="dp-confirm-voice">
+                <div class="mini-mic-anim">🎙️</div>
+                <p>"సరిపోయింది, సమర్పించండి"<br><em>"Correct, please submit"</em></p>
+              </div>
+            </div>
+          </div>
+          <!-- Step 4: Success -->
+          <div class="dp-screen" id="screen4">
+            <div class="dp-success-screen">
+              <div class="success-burst">
+                <div class="sb-ring sb-r1"></div>
+                <div class="sb-ring sb-r2"></div>
+                <div class="sb-ring sb-r3"></div>
+                <div class="success-icon">✅</div>
+              </div>
+              <h3>దరఖాస్తు విజయవంతంగా సమర్పించబడింది!</h3>
+              <p>Application Submitted Successfully!</p>
+              <div class="success-ref">Reference ID: VA-2025-04-8832</div>
+              <div class="success-sms">📱 SMS confirmation sent to your number</div>
+              <div class="confetti-row">🎉 🎊 ✨ 🥳 🎈</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="demo-progress">
+          <div class="dp-prog-track">
+            <div class="dp-prog-fill" id="progFill"></div>
+          </div>
+          <div class="dp-prog-steps">
+            <span class="ps active" id="ps0">Start</span>
+            <span class="ps" id="ps1">Listening</span>
+            <span class="ps" id="ps2">Filling</span>
+            <span class="ps" id="ps3">Review</span>
+            <span class="ps" id="ps4">Done ✓</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls & Info Panel -->
+      <div class="demo-info-panel">
+        <div class="dip-badge">🎬 Interactive Demo</div>
+        <h3>Experience Voice-Guided<br>Form Filling</h3>
+        <p>This simulation shows exactly how VoiceAccess works for a first-time user with low digital literacy, guided entirely by audio in Telugu.</p>
+
+        <div class="demo-steps-list">
+          <div class="dsl-item" id="dsl0">
+            <div class="dsl-num">1</div>
+            <div class="dsl-text">
+              <strong>User opens app & selects Ration Card</strong>
+              <span>Language auto-detected as Telugu</span>
+            </div>
+          </div>
+          <div class="dsl-item" id="dsl1">
+            <div class="dsl-num">2</div>
+            <div class="dsl-text">
+              <strong>App listens to voice command</strong>
+              <span>AI processes regional speech in real-time</span>
+            </div>
+          </div>
+          <div class="dsl-item" id="dsl2">
+            <div class="dsl-num">3</div>
+            <div class="dsl-text">
+              <strong>Form fills automatically via voice</strong>
+              <span>Each field guided by audio prompt</span>
+            </div>
+          </div>
+          <div class="dsl-item" id="dsl3">
+            <div class="dsl-num">4</div>
+            <div class="dsl-text">
+              <strong>User reviews & confirms by voice</strong>
+              <span>"Submit" said aloud triggers submission</span>
+            </div>
+          </div>
+          <div class="dsl-item" id="dsl4">
+            <div class="dsl-num">✓</div>
+            <div class="dsl-text">
+              <strong>Success! Reference ID generated</strong>
+              <span>SMS confirmation sent automatically</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="demo-play-btn" id="demoPlayBtn" onclick="startDemo()">
+          <span id="btnIcon">▶</span> <span id="btnText">Start Demo</span>
+        </button>
+        <button class="demo-reset-btn" id="demoResetBtn" onclick="resetDemo()" style="display:none">↺ Replay Demo</button>
+
+        <div class="dip-note">
+          🔊 In the real app, audio instructions play automatically in the user's language — no reading required.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS MODAL (standalone try-it) -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <div class="modal-burst">
+      <div class="mb-ring mb-r1"></div><div class="mb-ring mb-r2"></div>
+      <div class="modal-icon">🎉</div>
+    </div>
+    <h2>Application Submitted!</h2>
+    <p>Your Ration Card application has been successfully submitted via voice.</p>
+    <div class="modal-ref">Reference No: VA-2025-04-8832</div>
+    <div class="modal-detail">
+      <div class="md-row"><span>👤 Name</span><strong>Lakshmi Devi</strong></div>
+      <div class="md-row"><span>📍 Village</span><strong>Nandivada, AP</strong></div>
+      <div class="md-row"><span>📅 Submitted</span><strong>Today, 2:34 PM</strong></div>
+      <div class="md-row"><span>⏱️ Time Taken</span><strong>48 seconds</strong></div>
+    </div>
+    <p class="modal-sms">📱 Confirmation SMS sent to your registered mobile number.</p>
+    <button onclick="closeModal()" class="modal-close-btn">Close</button>
+  </div>
+</div>
+
+<style>
+/* ── DEMO SECTION ── */
+.demo-section {
+  background: #fff;
+  padding: 90px 5%;
+}
+.demo-inner { max-width: 1150px; margin: 0 auto; }
+.demo-container {
+  display: grid; grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px; margin-top: 56px; align-items: start;
+}
+
+/* Video Panel */
+.demo-video-panel {
+  background: var(--deep-blue);
+  border-radius: 24px; overflow: hidden;
+  box-shadow: 0 32px 80px rgba(11,31,74,0.25);
+}
+.dvp-top-bar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 20px;
+  background: rgba(0,0,0,0.3);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dvp-dots { display: flex; gap: 6px; }
+.dvp-dots span { width: 10px; height: 10px; border-radius: 50%; }
+.dvp-dots span:nth-child(1) { background: #FF5F57; }
+.dvp-dots span:nth-child(2) { background: #FFBD2E; }
+.dvp-dots span:nth-child(3) { background: #28CA41; }
+.dvp-title { flex: 1; text-align: center; color: rgba(255,255,255,0.5); font-size: 0.75rem; }
+.dvp-rec { display: flex; align-items: center; gap: 5px; font-size: 0.68rem; font-weight: 700; color: #FF5F57; }
+.rec-dot { width: 6px; height: 6px; border-radius: 50%; background: #FF5F57; animation: blink 1s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* Phone frame inside demo */
+.demo-phone-frame {
+  width: 300px; margin: 32px auto 24px;
+  background: #0d1b3e;
+  border-radius: 36px;
+  border: 2px solid rgba(255,255,255,0.12);
+  overflow: hidden;
+  min-height: 480px;
+  position: relative;
+  box-shadow: 0 0 0 6px rgba(255,255,255,0.04);
+}
+
+/* Screens */
+.dp-screen { display: none; animation: slideIn 0.4s ease; }
+.dp-screen.active { display: block; }
+@keyframes slideIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+.dp-app-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 18px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.dp-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; color: #fff; }
+.dp-logo span { color: var(--saffron); }
+.dp-lang-badge, .dp-step-badge {
+  background: rgba(255,107,0,0.2); color: #FFB380;
+  font-size: 0.65rem; font-weight: 700; padding: 4px 10px; border-radius: 100px;
+}
+
+/* Screen 0 */
+.dp-welcome { padding: 18px; text-align: center; }
+.dp-mic-big { font-size: 2.8rem; margin-bottom: 12px; animation: pulse 2s infinite; }
+.dp-welcome h3 { font-family: 'Syne', sans-serif; color: #fff; font-size: 1rem; margin-bottom: 6px; }
+.dp-welcome h3 small { font-size: 0.7rem; color: rgba(255,255,255,0.5); font-family: 'Noto Sans', sans-serif; font-weight: 300; }
+.dp-welcome p { color: rgba(255,255,255,0.6); font-size: 0.72rem; line-height: 1.5; margin-bottom: 18px; }
+.dp-welcome p em { font-style: italic; font-size: 0.65rem; }
+.dp-service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dp-service-btn {
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px; padding: 10px 8px; font-size: 0.7rem; color: rgba(255,255,255,0.8);
+  text-align: center; font-weight: 600;
+}
+.active-service { background: rgba(255,107,0,0.25) !important; border-color: var(--saffron) !important; color: #FFB380 !important; }
+
+/* Screen 1 */
+.dp-voice-detect { padding: 20px; text-align: center; }
+.voice-rings { position: relative; width: 100px; height: 100px; margin: 0 auto 20px; }
+.vr { position: absolute; border-radius: 50%; border: 2px solid rgba(255,107,0,0.4); top: 50%; left: 50%; transform: translate(-50%,-50%); animation: expand 1.5s infinite; }
+.vr1 { width: 40px; height: 40px; animation-delay: 0s; }
+.vr2 { width: 70px; height: 70px; animation-delay: 0.4s; }
+.vr3 { width: 100px; height: 100px; animation-delay: 0.8s; }
+.vr-core { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 1.8rem; }
+@keyframes expand { 0%{opacity:0.8;transform:translate(-50%,-50%) scale(0.8)} 100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)} }
+.dp-transcript-box { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 12px 14px; text-align: left; }
+.dp-transcript-label { font-size: 0.62rem; color: rgba(255,255,255,0.4); margin-bottom: 6px; }
+.dp-transcript-text { font-size: 0.8rem; color: #fff; min-height: 20px; font-style: italic; }
+.dp-audio-bar { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 36px; margin-top: 16px; }
+.ab-bar { width: 5px; border-radius: 3px; background: var(--saffron); animation: audioAnim 0.6s ease-in-out infinite alternate; }
+@keyframes audioAnim { from{height:6px;opacity:0.4} to{height:28px;opacity:1} }
+
+/* Screen 2 */
+.dp-form-area { padding: 14px 16px 18px; }
+.dp-form-title { font-size: 0.8rem; font-weight: 700; color: #fff; text-align: center; margin-bottom: 14px; }
+.dp-form-title small { display: block; font-size: 0.62rem; color: rgba(255,255,255,0.5); font-weight: 400; margin-top: 2px; }
+.dp-field { margin-bottom: 12px; }
+.dp-field label { font-size: 0.62rem; color: rgba(255,255,255,0.5); display: block; margin-bottom: 4px; }
+.dp-input {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px; padding: 8px 10px;
+  font-size: 0.78rem; color: var(--mint); min-height: 32px;
+  font-weight: 600; transition: border-color 0.3s;
+}
+.dp-input.active-field { border-color: var(--saffron); background: rgba(255,107,0,0.1); }
+.dp-input.filled { border-color: var(--mint); background: rgba(0,196,140,0.1); }
+.dp-field-hint { font-size: 0.58rem; color: rgba(255,255,255,0.35); margin-top: 3px; }
+.cursor-blink { animation: blink 0.8s infinite; color: rgba(255,255,255,0.4); }
+
+/* Screen 3 */
+.dp-review { padding: 16px; }
+.dp-review-title { text-align: center; font-size: 0.82rem; font-weight: 700; color: #fff; margin-bottom: 14px; }
+.dp-review-title small { display: block; font-size: 0.62rem; color: rgba(255,255,255,0.5); font-weight: 400; margin-top: 2px; }
+.dp-review-card { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+.dp-rv-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.dp-rv-row:last-child { border: none; }
+.dp-rv-row span { font-size: 0.65rem; color: rgba(255,255,255,0.45); }
+.dp-rv-row strong { font-size: 0.7rem; color: #fff; }
+.dp-confirm-voice { background: rgba(255,107,0,0.15); border: 1px solid rgba(255,107,0,0.3); border-radius: 10px; padding: 10px 12px; text-align: center; }
+.dp-confirm-voice p { font-size: 0.68rem; color: rgba(255,255,255,0.8); line-height: 1.5; }
+.dp-confirm-voice em { color: rgba(255,255,255,0.5); font-size: 0.62rem; }
+.mini-mic-anim { font-size: 1.2rem; margin-bottom: 6px; animation: pulse 1.5s infinite; }
+
+/* Screen 4 */
+.dp-success-screen { padding: 28px 16px; text-align: center; }
+.success-burst { position: relative; width: 90px; height: 90px; margin: 0 auto 20px; }
+.sb-ring { position: absolute; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.sb-r1 { width: 90px; height: 90px; background: rgba(0,196,140,0.15); animation: sbPulse 1.5s infinite; }
+.sb-r2 { width: 65px; height: 65px; background: rgba(0,196,140,0.2); animation: sbPulse 1.5s 0.3s infinite; }
+.sb-r3 { width: 44px; height: 44px; background: rgba(0,196,140,0.3); }
+.success-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 1.8rem; }
+@keyframes sbPulse { 0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1} 50%{transform:translate(-50%,-50%) scale(1.15);opacity:0.7} }
+.dp-success-screen h3 { font-size: 0.75rem; color: var(--mint); font-weight: 700; line-height: 1.4; margin-bottom: 6px; }
+.dp-success-screen p { font-size: 0.72rem; color: rgba(255,255,255,0.7); margin-bottom: 14px; }
+.success-ref { background: rgba(0,196,140,0.15); border: 1px solid rgba(0,196,140,0.3); color: var(--mint); font-size: 0.68rem; font-weight: 700; border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; }
+.success-sms { font-size: 0.65rem; color: rgba(255,255,255,0.5); margin-bottom: 14px; }
+.confetti-row { font-size: 1.2rem; animation: fadeUp 0.5s ease; }
+
+/* Progress */
+.demo-progress { padding: 0 20px 20px; }
+.dp-prog-track { height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-bottom: 10px; }
+.dp-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--saffron), var(--mint)); border-radius: 2px; transition: width 0.6s ease; }
+.dp-prog-steps { display: flex; justify-content: space-between; }
+.ps { font-size: 0.58rem; color: rgba(255,255,255,0.3); font-weight: 600; transition: color 0.3s; }
+.ps.active { color: var(--saffron); }
+.ps.done { color: var(--mint); }
+
+/* Info Panel */
+.demo-info-panel { padding-top: 8px; }
+.dip-badge {
+  display: inline-block; background: rgba(255,107,0,0.1); border: 1px solid rgba(255,107,0,0.25);
+  color: var(--saffron); font-size: 0.72rem; font-weight: 700; padding: 5px 14px; border-radius: 100px; margin-bottom: 16px;
+}
+.demo-info-panel h3 { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--deep-blue); line-height: 1.25; margin-bottom: 12px; }
+.demo-info-panel > p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.65; margin-bottom: 28px; }
+
+.demo-steps-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+.dsl-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+  transition: all 0.3s; background: #fff;
+}
+.dsl-item.active-step { border-color: var(--saffron); background: rgba(255,107,0,0.04); }
+.dsl-item.done-step { border-color: var(--mint); background: rgba(0,196,140,0.04); }
+.dsl-num {
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  background: var(--cream); border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; font-weight: 800; color: var(--text-mid);
+  transition: all 0.3s;
+}
+.dsl-item.active-step .dsl-num { background: var(--saffron); border-color: var(--saffron); color: #fff; }
+.dsl-item.done-step .dsl-num { background: var(--mint); border-color: var(--mint); color: #fff; }
+.dsl-text strong { display: block; font-size: 0.82rem; color: var(--text-dark); margin-bottom: 2px; }
+.dsl-text span { font-size: 0.73rem; color: var(--text-light); }
+
+.demo-play-btn {
+  width: 100%; padding: 15px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--saffron), #FF9040);
+  color: #fff; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem;
+  border: none; cursor: pointer; margin-bottom: 10px;
+  box-shadow: 0 6px 20px rgba(255,107,0,0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.demo-play-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(255,107,0,0.4); }
+.demo-play-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.demo-reset-btn {
+  width: 100%; padding: 12px; border-radius: 12px;
+  background: transparent; color: var(--text-mid);
+  font-weight: 700; font-size: 0.9rem; border: 1.5px solid var(--border); cursor: pointer;
+  margin-bottom: 14px; transition: all 0.2s;
+}
+.demo-reset-btn:hover { border-color: var(--saffron); color: var(--saffron); }
+.dip-note {
+  background: var(--cream); border-radius: 10px; padding: 12px 14px;
+  font-size: 0.78rem; color: var(--text-mid); line-height: 1.55;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(11,31,74,0.75); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center;
+}
+.modal-overlay.open { display: flex; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.modal-box {
+  background: #fff; border-radius: 24px; padding: 40px 36px;
+  max-width: 420px; width: 90%; text-align: center;
+  animation: popUp 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.2);
+}
+@keyframes popUp { from{opacity:0;transform:scale(0.8)} to{opacity:1;transform:scale(1)} }
+.modal-burst { position: relative; width: 80px; height: 80px; margin: 0 auto 20px; }
+.mb-ring { position: absolute; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%); animation: sbPulse 1.5s infinite; }
+.mb-r1 { width: 80px; height: 80px; background: rgba(0,196,140,0.15); }
+.mb-r2 { width: 55px; height: 55px; background: rgba(0,196,140,0.25); animation-delay: 0.3s; }
+.modal-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 2rem; }
+.modal-box h2 { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--deep-blue); margin-bottom: 8px; }
+.modal-box > p { color: var(--text-mid); font-size: 0.9rem; margin-bottom: 18px; }
+.modal-ref { background: rgba(0,196,140,0.1); border: 1px solid rgba(0,196,140,0.3); color: #00A574; font-weight: 700; font-size: 0.85rem; border-radius: 8px; padding: 10px; margin-bottom: 18px; }
+.modal-detail { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
+.md-row { display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+.md-row:last-child { border: none; }
+.md-row span { font-size: 0.8rem; color: var(--text-light); }
+.md-row strong { font-size: 0.82rem; color: var(--text-dark); }
+.modal-sms { font-size: 0.78rem; color: var(--text-light); margin-bottom: 20px; }
+.modal-close-btn {
+  background: var(--deep-blue); color: #fff; border: none; border-radius: 100px;
+  padding: 12px 32px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+  transition: background 0.2s;
+}
+.modal-close-btn:hover { background: var(--saffron); }
+
+@media(max-width:900px){
+  .demo-container { grid-template-columns: 1fr; }
+  .demo-phone-frame { width: 260px; }
+}
+</style>
+
+<script>
+let demoRunning = false;
+let demoStep = 0;
+
+const screens = ['screen0','screen1','screen2','screen3','screen4'];
+const progSteps = ['ps0','ps1','ps2','ps3','ps4'];
+const progWidths = [0, 25, 55, 78, 100];
+const dslItems = ['dsl0','dsl1','dsl2','dsl3','dsl4'];
+
+const formData = [
+  { id: 'inp1', value: 'Lakshmi Devi', delay: 60 },
+  { id: 'inp2', value: '38 Years', delay: 50 },
+  { id: 'inp3', value: 'Nandivada, AP', delay: 55 },
+  { id: 'inp4', value: '4 Members', delay: 70 },
+];
+
+function showScreen(n) {
+  screens.forEach((s,i) => {
+    const el = document.getElementById(s);
+    el.classList.toggle('active', i === n);
+  });
+  // progress steps
+  progSteps.forEach((p,i) => {
+    const el = document.getElementById(p);
+    el.className = 'ps' + (i < n ? ' done' : i === n ? ' active' : '');
+  });
+  document.getElementById('progFill').style.width = progWidths[n] + '%';
+  // sidebar steps
+  dslItems.forEach((d,i) => {
+    const el = document.getElementById(d);
+    el.className = 'dsl-item' + (i < n ? ' done-step' : i === n ? ' active-step' : '');
+  });
+}
+
+function typeText(elementId, text, charDelay, callback) {
+  const el = document.getElementById(elementId);
+  el.innerHTML = '';
+  el.classList.add('active-field');
+  let i = 0;
+  const interval = setInterval(() => {
+    if (i < text.length) {
+      el.innerHTML = text.substring(0, i+1) + '<span class="cursor-blink">|</span>';
+      i++;
+    } else {
+      clearInterval(interval);
+      el.classList.remove('active-field');
+      el.classList.add('filled');
+      el.innerHTML = text;
+      if (callback) setTimeout(callback, 300);
+    }
+  }, charDelay);
+}
+
+function fillFormSequentially(fields, idx, callback) {
+  if (idx >= fields.length) { if (callback) callback(); return; }
+  const f = fields[idx];
+  typeText(f.id, f.value, f.delay, () => {
+    fillFormSequentially(fields, idx + 1, callback);
+  });
+}
+
+async function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+async function startDemo() {
+  if (demoRunning) return;
+  demoRunning = true;
+  const btn = document.getElementById('demoPlayBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span id="btnIcon">⏳</span> <span id="btnText">Running Demo…</span>';
+
+  // Screen 0
+  showScreen(0);
+  await sleep(1800);
+
+  // Screen 1 – listening
+  showScreen(1);
+  const transcript = document.getElementById('transcript1');
+  transcript.textContent = '';
+  const phrase = '"రేషన్ కార్డ్ కావాలి" (Ration card apply…)';
+  let t = 0;
+  while (t < phrase.length) {
+    transcript.textContent += phrase[t++];
+    await sleep(55);
+  }
+  await sleep(1200);
+
+  // Screen 2 – form filling
+  showScreen(2);
+  await sleep(600);
+  await new Promise(resolve => fillFormSequentially(formData, 0, resolve));
+  await sleep(800);
+
+  // Screen 3 – review
+  showScreen(3);
+  await sleep(2800);
+
+  // Screen 4 – success
+  showScreen(4);
+  document.getElementById('progFill').style.width = '100%';
+  await sleep(600);
+  openModal();
+
+  // Reset button
+  document.getElementById('demoResetBtn').style.display = 'block';
+  btn.innerHTML = '<span>✓</span> <span>Demo Complete</span>';
+}
+
+function resetDemo() {
+  demoRunning = false;
+  showScreen(0);
+  // clear inputs
+  formData.forEach(f => {
+    const el = document.getElementById(f.id);
+    el.innerHTML = '<span class="cursor-blink">|</span>';
+    el.className = 'dp-input';
+  });
+  document.getElementById('transcript1').textContent = '';
+  const btn = document.getElementById('demoPlayBtn');
+  btn.disabled = false;
+  btn.innerHTML = '▶ <span>Start Demo</span>';
+  document.getElementById('demoResetBtn').style.display = 'none';
+  document.getElementById('progFill').style.width = '0%';
+  progSteps.forEach(p => document.getElementById(p).className = 'ps');
+  document.getElementById('ps0').className = 'ps active';
+  dslItems.forEach(d => document.getElementById(d).className = 'dsl-item');
+}
+
+function openModal() {
+  document.getElementById('successModal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('successModal').classList.remove('open');
+}
+// Close on backdrop click
+document.getElementById('successModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2>Ready to Bridge the Digital Gap?</h2>
+  <p>Join thousands of citizens who are now accessing government services independently.</p>
+  <div class="cta-actions">
+    <a href="#" class="btn-white">▶ Download Free App</a>
+    <a href="mailto:hello@voiceaccess.in" class="btn-dark">📧 Contact Us</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <div class="logo">Voice<span>Access</span></div>
+      <p>A voice-first digital inclusion platform empowering non-English-speaking citizens to independently access government services across India.</p>
+      <br>
+      <div class="contact-chip">📧 hello@voiceaccess.in</div>
+    </div>
+    <div>
+      <h5>Product</h5>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#languages">Languages</a></li>
+        <li><a href="#">Download App</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#">Ration Card</a></li>
+        <li><a href="#">Health Schemes</a></li>
+        <li><a href="#">Scholarships</a></li>
+        <li><a href="#">Pension Portal</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Impact</a></li>
+        <li><a href="#">Partner With Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 VoiceAccess. Built for Bharat with ❤️</span>
+    <span>Privacy · Terms · Support</span>
+  </div>
+</footer>
+
+</body>
+</html>
